@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة تحكم 777</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#5c1a2b">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff4dc,#1c0c12);--ink:light-dark(#1d1a14,#f6efe0);--sub:light-dark(#6b604c,#b9b09c);--card:light-dark(#fff,#301820);--line:light-dark(#ecdfc2,#4a2a33);--teal:#5c1a2b;--gold:#ffc93c;--red:#d64545;--ok:#2e9d5b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Tajawal,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lalezar,Tajawal,sans-serif;font-weight:400;line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:8px 16px;font-weight:700;background:var(--line)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.btn{background:var(--gold);color:#1d1a14}.dan{background:transparent;color:var(--red);border:2px solid currentColor}
+input,select,textarea{width:100%;border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:9px 12px}
+label{display:block;font-size:14px;font-weight:700;margin-bottom:4px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--teal);color:#fff;padding:12px clamp(14px,3vw,32px);display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+header h1{font-size:clamp(26px,4vw,36px);color:var(--gold);flex:1}
+header .st{font-size:14px;opacity:.85}
+header a{color:#fff}
+</style>
+<header>
+  <svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true"><g stroke="#ffc93c" stroke-width="2.6" stroke-linecap="round"><path d="M24 2.5v4M8.5 9l3 3M39.5 9l-3 3M3 22.5h4M41 22.5h4"/></g><path d="M24 9a13 13 0 0 0-7.6 23.6c1.3 1 2.1 2.4 2.1 4V38h11v-1.4c0-1.6.8-3 2.1-4A13 13 0 0 0 24 9z" fill="#ffc93c"/><rect x="18.5" y="39.5" width="11" height="3" rx="1.5" fill="#ffc93c"/><rect x="20.5" y="43.5" width="7" height="2.6" rx="1.3" fill="#ffc93c"/></svg>
+  <h1>لوحة تحكم 777</h1>
+  <span class="st" id="st"></span>
+  <a href="./" target="_blank" rel="noopener">فتح الموقع ↗</a>
+  <button class="btn" id="pub" disabled>نشر التعديلات</button>
+</header>
+
+<style>
+main{max-width:1240px;margin:0 auto;padding:20px clamp(12px,3vw,28px) 60px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;margin-bottom:16px}
+.login{max-width:640px;margin:30px auto}
+.login h2{font-size:32px;margin-bottom:8px}
+.login ol{padding-inline-start:20px;color:var(--sub);font-size:15px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.msg{min-height:1.4em;font-size:14px;margin:8px 0 0;color:var(--sub)}.msg.err{color:var(--red)}.msg.ok{color:var(--ok)}
+</style>
+<main>
+<section class="card login hide" id="login">
+  <h2>دخول المشرف</h2>
+  <p>هذي الصفحة تعدّل موقع اللعبة مباشرة. تحتاج مفتاح GitHub مرة وحدة بس، وينحفظ في هذا المتصفح فقط.</p>
+  <ol>
+    <li>افتح <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a></li>
+    <li>اكتب أي اسم، وخلّ المدة مثلاً سنة.</li>
+    <li>في Repository access اختار <b>Only select repositories</b> واختار <b>777-game</b>.</li>
+    <li>في Permissions افتح Repository permissions، وخلّ <b>Contents</b> على <b>Read and write</b>.</li>
+    <li>اضغط Generate token وانسخ المفتاح والصقه هنا.</li>
+  </ol>
+  <label for="tok">مفتاح GitHub</label>
+  <input id="tok" type="password" autocomplete="off" placeholder="github_pat_...">
+  <div class="row"><button class="btn" id="go">دخول</button></div>
+  <p class="msg" id="lmsg"></p>
+</section>
+
+<style>
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button[aria-selected=true]{background:var(--teal);color:#fff}
+.grid{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.cats{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.cats li{display:flex;gap:4px;align-items:center}
+.cats .nm{flex:1;text-align:start;background:var(--bg);border:2px solid var(--line)}
+.cats li.on .nm{background:var(--teal);color:#fff;border-color:var(--teal)}
+.cats .mv{min-width:36px;padding:0;background:transparent;font-size:18px}
+.qs{list-style:none;margin:0;padding:0}
+.qs li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}
+.p{background:var(--gold);color:#1d1a14;border-radius:8px;padding:2px 8px;font-weight:800;font-size:14px}
+.h{background:var(--red);color:#fff;border-radius:8px;padding:1px 6px;font-size:12px;margin-inline-start:4px}
+.a{color:var(--sub);font-size:14px}
+.qs img{max-height:60px;border-radius:8px;display:block;margin-top:4px}
+.ed{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+.ed .w{grid-column:1/-1}
+@media(max-width:600px){.ed{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.frm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.frm .w{grid-column:1/-1}
+@media(max-width:600px){.frm{grid-template-columns:minmax(0,1fr)}}
+.head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.head h2{font-size:28px}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.sw button{display:flex;gap:8px;align-items:center;background:var(--bg);border:3px solid var(--line);font-size:14px;text-align:start}
+.sw button[aria-checked=true]{border-color:var(--gold)}
+.sw i{flex:none;width:30px;height:30px;border-radius:8px}
+.tg{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.tg button[aria-pressed=true]{background:var(--teal);color:#fff}
+.cnt{font-size:14px;color:var(--sub)}
+</style>
+<section id="app" class="hide">
+  <div class="tabs" role="tablist">
+    <button role="tab" data-t="q" aria-selected="true">الفئات والأسئلة</button>
+    <button role="tab" data-t="l" aria-selected="false">المظهر والإعدادات</button>
+    <button role="tab" data-t="x" aria-selected="false">نسخ احتياطي</button>
+  </div>
+
+  <div id="tq" class="grid">
+    <div class="card">
+      <div class="head"><h2>الفئات</h2><span class="cnt" id="ccnt"></span></div>
+      <div class="row" style="margin:0 0 12px"><input id="ncat" placeholder="اسم فئة جديدة" maxlength="24" style="flex:1"><button class="btn" id="addcat">+ أضف</button></div>
+      <ul class="cats" id="cats"></ul>
+    </div>
+    <div>
+      <div class="card">
+        <div class="head"><h2 id="ctitle"></h2>
+          <div class="row" style="margin:0"><button id="ren">تغيير الاسم</button><button class="dan" id="delc">حذف الفئة</button></div></div>
+        <p class="cnt" id="lvl"></p>
+        <ul class="qs" id="qs"></ul>
+      </div>
+      <div class="card">
+        <h2 style="font-size:26px;margin-bottom:10px">أضف سؤال لهذي الفئة</h2>
+        <div class="frm">
+          <div><label for="ft">نوع السؤال</label><select id="ft"><option value="">عادي (نص)</option><option value="img">مع صورة</option><option value="act">ولا كلمة (تمثيل)</option><option value="emo">إيموجي</option><option value="zoom">إيموجي مقرّب</option><option value="flag">علم دولة</option></select></div>
+          <div class="row" style="margin:0;gap:8px"><div style="flex:1"><label for="fp">النقاط</label><select id="fp"><option>200</option><option>400</option><option>600</option></select></div>
+            <div style="flex:1"><label for="fd">المستوى</label><select id="fd"><option value="n">عادي</option><option value="h">صعب</option></select></div></div>
+          <div class="w"><label for="fq">السؤال</label><textarea id="fq" rows="2"></textarea></div>
+          <div class="w"><label for="fa">الإجابة</label><input id="fa"></div>
+          <div class="w hide" id="xi"><label for="fimg">الصورة</label><input type="file" id="fimg" accept="image/*"><img id="fprev" alt="" style="max-height:120px;margin-top:8px;border-radius:10px" class="hide"></div>
+          <div class="w hide" id="xe"><label for="femo">الإيموجي</label><input id="femo" maxlength="8" placeholder="🦒"></div>
+          <div class="w hide" id="xf"><label for="fflag">العلم</label><select id="fflag"></select></div>
+        </div>
+        <div class="row"><button class="btn" id="addq">أضف السؤال</button></div>
+        <p class="msg" id="qmsg"></p>
+      </div>
+    </div>
+  </div>
+
+  <div id="tl" class="hide">
+    <div class="card"><h2 style="font-size:28px;margin-bottom:10px">الاسم والرسالة</h2>
+      <label for="gname">اسم الموقع</label><input id="gname" maxlength="30">
+      <label for="gnote" style="margin-top:12px">رسالة تطلع لكل الزوار فوق شاشة البداية (اتركها فاضية لو ما تبي)</label><textarea id="gnote" rows="2" maxlength="300"></textarea>
+    </div>
+    <div class="card"><h2 style="font-size:28px;margin-bottom:10px">اللون الأساسي</h2><div class="sw" id="sw"></div></div>
+    <div class="card"><h2 style="font-size:28px;margin-bottom:6px">الإعدادات الافتراضية</h2>
+      <p class="cnt">هذي اللي تطلع للزوار أول ما يفتحون الموقع بعد كل نشر.</p>
+      <div class="tg"><span>وقت السؤال</span><select id="dtime" style="width:auto"><option value="60">60 ثانية</option><option value="90">90 ثانية</option><option value="120">120 ثانية</option><option value="180">3 دقائق</option></select></div>
+      <div class="tg"><span>مستوى الأسئلة</span><select id="ddiff" style="width:auto"><option value="n">عادي</option><option value="h">صعب</option></select></div>
+      <div id="tgs"></div>
+    </div>
+  </div>
+
+  <div id="tx" class="hide">
+    <div class="card"><h2 style="font-size:28px;margin-bottom:10px">نسخ احتياطي</h2>
+      <p>انسخ كل بيانات الموقع واحفظها عندك، أو الصق نسخة قديمة وارجع لها (بعدها اضغط نشر).</p>
+      <textarea id="io" rows="6"></textarea>
+      <div class="row"><button id="exp">انسخ البيانات</button><button id="imp">استرجاع من النص</button><button class="dan" id="out">تسجيل خروج من هذا الجهاز</button></div>
+      <p class="msg" id="xmsg"></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+{
+const O='almutaz7alhinai-sudo',R='777-game',API=`https://api.github.com/repos/${O}/${R}/contents/`,RAW=`https://raw.githubusercontent.com/${O}/${R}/main/`;
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PAL=[['عنابي وذهبي','#5c1a2b','#ffc93c'],['كحلي وذهبي','#14213d','#fca311'],['أخضر وذهبي','#0f3d3e','#ffc93c'],['أسود وأحمر','#161616','#ff4d4d'],['أزرق وبرتقالي','#0d4c73','#ff9f1c'],['بنفسجي وزهري','#3d1a5c','#ff8cc6'],['أحمر وذهبي','#8b1e1e','#ffd166'],['ألوان عُمان','#c8102e','#7bd389'],['تركوازي ومرجاني','#0e6e6e','#ff7f6b'],['سماوي وأصفر','#1565c0','#ffe14d'],['وردي وأبيض','#b0124f','#ffe3ee'],['زيتي وبرتقالي','#3f4a1e','#ff8c2b'],['بني وذهبي','#4a2c17','#f2b441'],['رمادي وليموني','#2f3437','#c6f432'],['ليلي وسماوي','#0b0f1a','#00e5ff'],['أبيض وأسود','#111111','#ffffff']];
+const FLAGS={jp:'اليابان',ae:'الإمارات',fr:'فرنسا',de:'ألمانيا',kw:'الكويت',se:'السويد',ng:'نيجيريا',bd:'بنغلاديش',ua:'أوكرانيا',it:'إيطاليا',ie:'أيرلندا',be:'بلجيكا',ro:'رومانيا',at:'النمسا',hu:'المجر',ee:'إستونيا',lt:'ليتوانيا',co:'كولومبيا',pl:'بولندا',mu:'موريشيوس',pw:'بالاو',la:'لاوس'};
+const TG=[['sound','الأصوات'],['tick','صوت عدّ آخر 5 ثواني'],['ll','الوسائل المساعدة'],['dbl','نقاط مضاعفة للسؤال الأخير'],['conf','احتفال عند الفوز'],['big','خط كبير']];
+let tok='',D=null,sha='',sel=0,dirty=false,pend={},edit=-1,pimg='';
+try{tok=localStorage.getItem('adm777')||''}catch(e){}
+
+const dec=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g,'')),c=>c.charCodeAt(0)));
+const b64=bytes=>{let s='';for(let i=0;i<bytes.length;i+=8192)s+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(s)};
+async function gh(p,o={}){const r=await fetch(API+p,{...o,headers:{Authorization:'Bearer '+tok,Accept:'application/vnd.github+json',...(o.body?{'Content-Type':'application/json'}:{})}});
+  if(!r.ok){const t=await r.text();const e=new Error(r.status===401?'المفتاح غير صحيح أو منتهي.':r.status===403||r.status===404?'المفتاح ما عنده صلاحية على 777-game (Contents: Read and write).':'خطأ '+r.status+': '+t.slice(0,100));e.code=r.status;throw e}return r.json()}
+function st(t){$('#st').textContent=t}
+function mark(){dirty=true;$('#pub').disabled=false;st('فيه تعديلات ما انتشرت')}
+
+async function load(){
+  $('#lmsg').className='msg';$('#lmsg').textContent='جاري التحميل...';
+  try{const j=await gh('data.json?ref=main');D=JSON.parse(dec(j.content));sha=j.sha;
+    D.bank=Array.isArray(D.bank)?D.bank:[];D.defaults=D.defaults||{};
+    try{localStorage.setItem('adm777',tok)}catch(e){}
+    $('#login').classList.add('hide');$('#app').classList.remove('hide');st('آخر نشر: '+(D.ver?new Date(D.ver).toLocaleString('ar-OM'):'—'));renderAll()}
+  catch(e){$('#login').classList.remove('hide');$('#app').classList.add('hide');$('#lmsg').className='msg err';$('#lmsg').textContent=e.message}
+}
+$('#go').addEventListener('click',()=>{tok=$('#tok').value.trim();if(tok)load()});
+$('#tok').addEventListener('keydown',e=>{if(e.key==='Enter')$('#go').click()});
+
+/* tabs */
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;
+  document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  ['q','l','x'].forEach(t=>$('#t'+t).classList.toggle('hide',t!==b.dataset.t))});
+
+/* categories */
+function renderAll(){renderCats();renderQs();renderLook()}
+function renderCats(){
+  sel=Math.max(0,Math.min(sel,D.bank.length-1));
+  $('#ccnt').textContent=D.bank.length+' فئة';
+  $('#cats').innerHTML=D.bank.map((c,i)=>`<li class="${i===sel?'on':''}"><button class="nm" data-s="${i}">${esc(c.n)} <span class="cnt">(${c.q.length})</span></button><button class="mv" data-u="${i}" aria-label="لفوق">↑</button><button class="mv" data-d="${i}" aria-label="لتحت">↓</button></li>`).join('');
+}
+$('#cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.s){sel=+b.dataset.s;edit=-1}
+  else{const i=+(b.dataset.u??b.dataset.d),j=b.dataset.u!==undefined?i-1:i+1;if(j<0||j>=D.bank.length)return;[D.bank[i],D.bank[j]]=[D.bank[j],D.bank[i]];if(sel===i)sel=j;else if(sel===j)sel=i;mark()}
+  renderCats();renderQs()});
+$('#addcat').addEventListener('click',()=>{const n=$('#ncat').value.trim();if(!n)return;if(D.bank.some(c=>c.n===n)){sel=D.bank.findIndex(c=>c.n===n)}else{D.bank.push({n,q:[]});sel=D.bank.length-1;mark()}$('#ncat').value='';renderCats();renderQs()});
+$('#ncat').addEventListener('keydown',e=>{if(e.key==='Enter')$('#addcat').click()});
+$('#ren').addEventListener('click',()=>{const c=D.bank[sel];if(!c)return;const h=$('#ctitle');h.innerHTML=`<input id="rn" value="${esc(c.n)}" maxlength="24" style="font-size:18px">`;const i=$('#rn');i.focus();
+  const done=()=>{const v=i.value.trim();if(v&&v!==c.n){c.n=v;mark()}renderCats();renderQs()};i.addEventListener('blur',done);i.addEventListener('keydown',e=>{if(e.key==='Enter')i.blur()})});
+$('#delc').addEventListener('click',()=>{const b=$('#delc');if(!D.bank[sel])return;if(!b.dataset.s){b.dataset.s=1;b.textContent='متأكد؟ اضغط مرة ثانية';setTimeout(()=>{delete b.dataset.s;b.textContent='حذف الفئة'},3000);return}
+  delete b.dataset.s;b.textContent='حذف الفئة';D.bank.splice(sel,1);sel=0;mark();renderCats();renderQs()});
+
+/* questions */
+const kind=m=>!m?'':m.startsWith('flag:')?'علم: '+(FLAGS[m.slice(5)]||m.slice(5)):m.startsWith('act:')?'تمثيل':m.startsWith('emo:')?'إيموجي '+m.slice(4):m.startsWith('zoom:')?'إيموجي مقرّب '+m.slice(5):m.startsWith('svg:')?'شكل مرسوم':m.startsWith('bar:')?'باركود':'صورة';
+const imgSrc=m=>m&&(m.startsWith('data:image/')?m:/^img\//.test(m)?(pend[m]?pend[m].url:RAW+m):'');
+function renderQs(){
+  const c=D.bank[sel];
+  $('#ctitle').textContent=c?c.n:'لا توجد فئات';
+  if(!c){$('#qs').innerHTML='';$('#lvl').textContent='';return}
+  const cnt=p=>c.q.filter(q=>+q[0]===p).length;
+  $('#lvl').textContent=`200: ${cnt(200)} · 400: ${cnt(400)} · 600: ${cnt(600)} — كل قيمة تحتاج سؤالين على الأقل عشان تمتلي اللوحة`;
+  $('#qs').innerHTML=c.q.map((q,j)=>({q,j})).sort((a,b)=>a.q[0]-b.q[0]).map(({q,j})=>{
+    const src=imgSrc(q[3]);
+    if(j===edit)return `<li><span class="p">${+q[0]}</span><div><div class="ed">
+      <div class="w"><label>السؤال</label><textarea data-f="q" rows="2">${esc(q[1])}</textarea></div>
+      <div class="w"><label>الإجابة</label><input data-f="a" value="${esc(q[2])}"></div>
+      <div><label>النقاط</label><select data-f="p">${[200,400,600].map(p=>`<option ${p===+q[0]?'selected':''}>${p}</option>`).join('')}</select></div>
+      <div><label>المستوى</label><select data-f="d"><option value="n">عادي</option><option value="h" ${q[4]==='h'?'selected':''}>صعب</option></select></div>
+      <div class="w row"><button class="btn" data-sv="${j}">حفظ</button><button data-cx>إلغاء</button></div></div></div><span></span></li>`;
+    return `<li><span class="p">${+q[0]}</span><div>${esc(q[1])}${q[4]==='h'?'<span class="h">صعب</span>':''}<div class="a">${esc(q[2])}${q[3]?' · '+esc(kind(q[3])):''}</div>${src?`<img src="${esc(src)}" alt="">`:''}</div>
+      <div class="row" style="margin:0;gap:4px"><button data-e="${j}">تعديل</button><button class="dan" data-x="${j}">حذف</button></div></li>`}).join('')||'<li><span></span><span class="cnt">ما فيه أسئلة بعد. أضف من تحت.</span><span></span></li>';
+}
+$('#qs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=D.bank[sel];
+  if(b.dataset.e){edit=+b.dataset.e;renderQs()}
+  else if(b.dataset.cx!==undefined){edit=-1;renderQs()}
+  else if(b.dataset.sv){const li=b.closest('li'),q=c.q[+b.dataset.sv],g=f=>li.querySelector(`[data-f="${f}"]`).value.trim();
+    const nq=[+g('p'),g('q'),g('a')],m=q[3]&&q[3].startsWith('act:')?'act:'+g('a'):(q[3]||'');if(!nq[1]&&!m||!nq[2])return;
+    if(m||g('d')==='h')nq.push(m);if(g('d')==='h')nq.push('h');c.q[+b.dataset.sv]=nq;edit=-1;mark();renderCats();renderQs()}
+  else if(b.dataset.x){if(!b.dataset.s){b.dataset.s=1;b.textContent='متأكد؟';setTimeout(()=>{if(b.isConnected){delete b.dataset.s;b.textContent='حذف'}},3000);return}
+    c.q.splice(+b.dataset.x,1);mark();renderCats();renderQs()}});
+
+/* add question */
+$('#fflag').innerHTML=Object.entries(FLAGS).map(([k,n])=>`<option value="${k}">${n}</option>`).join('');
+$('#ft').addEventListener('change',()=>{const t=$('#ft').value;$('#xi').classList.toggle('hide',t!=='img');$('#xe').classList.toggle('hide',!['emo','zoom'].includes(t));$('#xf').classList.toggle('hide',t!=='flag');
+  const ph={act:'ولا كلمة! واحد من الفريق يمثّل الكلمة بدون كلام ولا أصوات، والباقين يخمّنون',flag:'لأي دولة هذا العلم؟',emo:'وش هذا؟',zoom:'وش هذا؟ (الصورة مقرّبة)',img:'وش هذا؟'}[t];
+  if(ph&&!$('#fq').value.trim())$('#fq').value=ph;if(t==='flag')$('#fa').value=FLAGS[$('#fflag').value]});
+$('#fflag').addEventListener('change',()=>{$('#fa').value=FLAGS[$('#fflag').value]});
+$('#fimg').addEventListener('change',e=>{const f=e.target.files[0];pimg='';$('#fprev').classList.add('hide');if(!f)return;const r=new FileReader();
+  r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);
+    const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);pimg=c.toDataURL('image/jpeg',.85);$('#fprev').src=pimg;$('#fprev').classList.remove('hide')};
+    im.onerror=()=>{$('#qmsg').className='msg err';$('#qmsg').textContent='ما قدرت أقرأ الصورة.'};im.src=r.result};r.readAsDataURL(f)});
+$('#addq').addEventListener('click',()=>{const c=D.bank[sel],t=$('#ft').value,q=$('#fq').value.trim(),a=$('#fa').value.trim(),msg=$('#qmsg');msg.className='msg err';
+  if(!c){msg.textContent='أضف فئة أول.';return}if(!q||!a){msg.textContent='اكتب السؤال والإجابة.';return}
+  let m='';
+  if(t==='img'){if(!pimg){msg.textContent='اختر صورة.';return}const path='img/'+Date.now().toString(36)+'.jpg';pend[path]={url:pimg};m=path}
+  else if(t==='act')m='act:'+a;
+  else if(t==='emo'||t==='zoom'){const v=$('#femo').value.trim();if(!v){msg.textContent='اكتب الإيموجي.';return}m=t+':'+v}
+  else if(t==='flag')m='flag:'+$('#fflag').value;
+  const nq=[+$('#fp').value,q,a];const h=$('#fd').value==='h';if(m||h)nq.push(m);if(h)nq.push('h');
+  c.q.push(nq);mark();renderCats();renderQs();
+  $('#fq').value='';$('#fa').value='';$('#femo').value='';$('#fimg').value='';pimg='';$('#fprev').classList.add('hide');
+  msg.className='msg ok';msg.textContent='انضاف. لا تنسى تضغط «نشر التعديلات» فوق.';$('#fq').focus()});
+
+/* look */
+function renderLook(){
+  $('#gname').value=D.name||'';$('#gnote').value=D.notice||'';
+  $('#sw').innerHTML=PAL.map((p,i)=>`<button role="radio" aria-checked="${i===(D.pal||0)}" data-p="${i}"><i style="background:linear-gradient(135deg,${p[1]} 55%,${p[2]} 55%)"></i>${p[0]}</button>`).join('');
+  const df=D.defaults;$('#dtime').value=String(df.time||90);$('#ddiff').value=df.diff==='h'?'h':'n';
+  $('#tgs').innerHTML=TG.map(([k,n])=>{const on=df[k]!==undefined?df[k]:!['dbl','big'].includes(k);return `<div class="tg"><span>${n}</span><button data-k="${k}" aria-pressed="${on}">${on?'مفعّل':'متوقف'}</button></div>`}).join('');
+}
+$('#gname').addEventListener('input',()=>{D.name=$('#gname').value.trim();mark()});
+$('#gnote').addEventListener('input',()=>{D.notice=$('#gnote').value;mark()});
+$('#sw').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;D.pal=+b.dataset.p;mark();renderLook()});
+$('#dtime').addEventListener('change',()=>{D.defaults.time=+$('#dtime').value;mark()});
+$('#ddiff').addEventListener('change',()=>{D.defaults.diff=$('#ddiff').value;mark()});
+$('#tgs').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;D.defaults[b.dataset.k]=b.getAttribute('aria-pressed')!=='true';mark();renderLook()});
+
+/* backup */
+$('#exp').addEventListener('click',async()=>{const t=JSON.stringify(D);$('#io').value=t;try{await navigator.clipboard.writeText(t);$('#xmsg').textContent='انسخت البيانات.'}catch(e){$('#xmsg').textContent='البيانات في المربع، انسخها يدوياً.'}});
+$('#imp').addEventListener('click',()=>{try{const d=JSON.parse($('#io').value);if(!d||!Array.isArray(d.bank))throw 0;D={...d,defaults:d.defaults||{}};sel=0;mark();renderAll();$('#xmsg').textContent='انسترجعت. اضغط «نشر التعديلات» عشان تطبّق.'}catch(e){$('#xmsg').textContent='النص غير صالح.'}});
+$('#out').addEventListener('click',()=>{try{localStorage.removeItem('adm777')}catch(e){}tok='';location.reload()});
+
+/* publish */
+$('#pub').addEventListener('click',async()=>{const b=$('#pub');b.disabled=true;
+  try{
+    const used=new Set(D.bank.flatMap(c=>c.q.map(q=>q[3]).filter(Boolean)));
+    for(const [p,v] of Object.entries(pend)){if(!used.has(p)){delete pend[p];continue}st('جاري رفع الصور...');
+      await gh(p,{method:'PUT',body:JSON.stringify({message:'صورة سؤال',content:v.url.split(',')[1]})});delete pend[p]}
+    st('جاري النشر...');D.ver=Date.now();
+    const r=await gh('data.json',{method:'PUT',body:JSON.stringify({message:'تحديث من لوحة التحكم',content:b64(new TextEncoder().encode(JSON.stringify(D))),sha})});
+    sha=r.content.sha;dirty=false;st('تم النشر ✓ يظهر للزوار خلال دقائق');renderQs();
+  }catch(e){
+    if(e.code===409||e.code===422){st('صار تعديل ثاني على الملف. حمّل الصفحة من جديد.')}else st('ما انتشر: '+e.message);b.disabled=false}
+});
+addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+
+if(tok)load();else $('#login').classList.remove('hide');
+}
+</script>
+</body>
+</html>
